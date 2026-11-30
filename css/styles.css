@@ -302,20 +302,55 @@ button[type="submit"]:hover { background: var(--primary-dark); }
 .primary-btn:hover:not(:disabled) { background: var(--primary-dark); }
 .primary-btn:disabled { opacity: .45; cursor: not-allowed; }
 
+.checkout-form-section {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+.checkout-form-section[hidden] { display: none; }
+.checkout-form-section h3 { margin: 0 0 8px; font-size: 17px; }
+.checkout-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.checkout-form-actions .link-btn { white-space: nowrap; }
+.checkout-form-actions .primary-btn { margin-top: 0; }
+
 .checkout-confirmation {
   flex: 1;
-  padding: 36px 24px;
+  overflow-y: auto;
+  padding: 24px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 10px;
 }
 .checkout-confirmation[hidden] { display: none; }
-.confirmation-icon { font-size: 48px; }
+.confirmation-icon { font-size: 44px; }
 .checkout-confirmation h3 { margin: 0; font-size: 20px; color: #15803d; }
-.checkout-confirmation p { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.voucher-subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+.voucher-box {
+  width: 100%;
+  text-align: left;
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 6px 0 12px;
+}
+.voucher-box p { margin: 0 0 8px; font-weight: 700; color: var(--ink); }
+.voucher-buyer { color: var(--muted); margin-bottom: 10px; }
+.voucher-items {
+  margin: 0;
+  padding: 8px 0 0 18px;
+  border-top: 1px solid var(--border);
+  color: var(--ink);
+}
 
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 60px 0; font-size: 16px; }
 

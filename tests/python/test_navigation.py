@@ -10,6 +10,7 @@ Uso:
 
 import os
 import threading
+import time
 import unittest
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -88,7 +89,15 @@ class TestNavegacionTienda(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
 
+    def pause(self):
+        speed = os.getenv("MINITIENDA_SPEED", "rapida").lower()
+        delays = {"rapida": 0.0, "fast": 0.0, "normal": 1.2, "lenta": 2.5, "slow": 2.5}
+        delay = delays.get(speed, 0.0)
+        if delay > 0:
+            time.sleep(delay)
+
     def shot(self, name):
+        self.pause()
         path = SCREENSHOTS / f"python_{name}.png"
         self.driver.save_screenshot(str(path))
         print(f"\nCaptura guardada: {path}")
@@ -156,26 +165,42 @@ class TestNavegacionTienda(unittest.TestCase):
         self.assertEqual(driver.find_element(By.ID, "cart-total").text, "$1,549.49")
         self.shot("06_carrito")
 
-        # 7. Pagar carrito -> confirmación de pago
+        # 7. Dar a pagar -> llenar formulario de datos personales
         driver.find_element(By.ID, "checkout-btn").click()
         self.wait.until(
+            EC.visibility_of_element_located((By.ID, "checkout-form-section"))
+        )
+        driver.find_element(By.ID, "buyer-name").send_keys("Ana Torres")
+        driver.find_element(By.ID, "buyer-email").send_keys("ana@ejemplo.com")
+        driver.find_element(By.ID, "buyer-address").send_keys("Av. Principal 123")
+        driver.find_element(By.ID, "buyer-phone").send_keys("+56 9 1234 5678")
+        self.shot("07_formulario_pago")
+
+        # 8. Confirmar compra -> voucher de felicidades
+        driver.find_element(By.ID, "confirm-purchase-btn").click()
+        self.wait.until(
             EC.visibility_of_element_located((By.ID, "checkout-confirmation"))
+        )
+        self.assertIn(
+            "¡Felicidades por tu compra!",
+            driver.find_element(By.ID, "checkout-confirmation").text,
         )
         self.assertIn(
             "Total pagado: $1,549.49",
             driver.find_element(By.ID, "confirmation-details").text,
         )
+        self.assertIn("Ana Torres", driver.find_element(By.ID, "voucher-buyer").text)
         self.assertEqual(driver.find_element(By.ID, "cart-count").text, "0")
-        self.shot("07_pago")
+        self.shot("08_voucher")
 
-        # 8. Cerrar carrito y Logout -> vuelve al login
+        # 9. Cerrar carrito y Logout -> vuelve al login
         driver.find_element(By.ID, "continue-shopping-btn").click()
         self.wait.until(EC.invisibility_of_element_located((By.ID, "cart-drawer")))
         driver.find_element(By.ID, "logout-btn").click()
         self.wait.until(EC.visibility_of_element_located((By.ID, "login-form")))
-        self.shot("08_logout")
+        self.shot("09_logout")
 
-        # 9. Usuario demo no puede agregar productos al carrito
+        # 10. Usuario demo no puede agregar productos al carrito
         driver.find_element(By.ID, "username").send_keys("demo")
         driver.find_element(By.ID, "password").send_keys("demo123")
         driver.find_element(By.ID, "login-btn").click()
@@ -185,7 +210,7 @@ class TestNavegacionTienda(unittest.TestCase):
         first_add_btn = driver.find_element(By.CSS_SELECTOR, "#product-grid .card .add-to-cart-btn")
         self.assertFalse(first_add_btn.is_enabled())
         self.assertEqual(driver.find_element(By.ID, "cart-count").text, "0")
-        self.shot("09_demo_sin_carrito")
+        self.shot("10_demo_sin_carrito")
 
 
 if __name__ == "__main__":

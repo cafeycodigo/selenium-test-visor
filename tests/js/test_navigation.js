@@ -74,7 +74,19 @@ async function makeDriver() {
   throw new Error('No se pudo iniciar ningún navegador. ' + errors.join(' | '));
 }
 
+function getDelayMs() {
+  const speed = (process.env.MINITIENDA_SPEED || 'rapida').toLowerCase();
+  const delays = { rapida: 0, fast: 0, normal: 1200, lenta: 2500, slow: 2500 };
+  return delays[speed] || 0;
+}
+
+async function pause() {
+  const ms = getDelayMs();
+  if (ms > 0) await new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function shot(driver, name) {
+  await pause();
   const file = path.join(SCREENSHOTS, `js_${name}.png`);
   fs.writeFileSync(file, Buffer.from(await driver.takeScreenshot(), 'base64'));
   console.log('Captura guardada:', file);
@@ -150,24 +162,39 @@ async function run() {
     assert.equal(await driver.findElement(By.id('cart-total')).getText(), '$1,549.49');
     await shot(driver, '06_carrito');
 
-    // 7. Pagar carrito -> confirmación de pago
+    // 7. Dar a pagar -> llenar formulario de datos personales
     await driver.findElement(By.id('checkout-btn')).click();
+    await driver.wait(
+      until.elementIsVisible(await driver.findElement(By.id('checkout-form-section'))),
+      10000
+    );
+    await driver.findElement(By.id('buyer-name')).sendKeys('Ana Torres');
+    await driver.findElement(By.id('buyer-email')).sendKeys('ana@ejemplo.com');
+    await driver.findElement(By.id('buyer-address')).sendKeys('Av. Principal 123');
+    await driver.findElement(By.id('buyer-phone')).sendKeys('+56 9 1234 5678');
+    await shot(driver, '07_formulario_pago');
+
+    // 8. Confirmar compra -> voucher de felicidades
+    await driver.findElement(By.id('confirm-purchase-btn')).click();
     const confirmation = await driver.wait(
       until.elementIsVisible(await driver.findElement(By.id('checkout-confirmation'))),
       10000
     );
-    assert.match(await confirmation.getText(), /Total pagado: \$1,549\.49/);
+    const confirmationText = await confirmation.getText();
+    assert.match(confirmationText, /¡Felicidades por tu compra!/);
+    assert.match(confirmationText, /Total pagado: \$1,549\.49/);
+    assert.match(confirmationText, /Ana Torres/);
     assert.equal(await driver.findElement(By.id('cart-count')).getText(), '0');
-    await shot(driver, '07_pago');
+    await shot(driver, '08_voucher');
 
-    // 8. Cerrar carrito y Logout
+    // 9. Cerrar carrito y Logout
     await driver.findElement(By.id('continue-shopping-btn')).click();
     await driver.wait(until.elementIsNotVisible(await driver.findElement(By.id('cart-drawer'))), 10000);
     await driver.findElement(By.id('logout-btn')).click();
     await driver.wait(until.elementIsVisible(await driver.findElement(By.id('login-form'))), 10000);
-    await shot(driver, '08_logout');
+    await shot(driver, '09_logout');
 
-    // 9. Usuario demo no puede agregar productos al carrito
+    // 10. Usuario demo no puede agregar productos al carrito
     await driver.findElement(By.id('username')).sendKeys('demo');
     await driver.findElement(By.id('password')).sendKeys('demo123');
     await driver.findElement(By.id('login-btn')).click();
@@ -180,7 +207,7 @@ async function run() {
     const firstAddBtn = await driver.findElement(By.css('#product-grid .card .add-to-cart-btn'));
     assert.equal(await firstAddBtn.isEnabled(), false);
     assert.equal(await driver.findElement(By.id('cart-count')).getText(), '0');
-    await shot(driver, '09_demo_sin_carrito');
+    await shot(driver, '10_demo_sin_carrito');
 
     console.log('\n✅ Test de navegación JS superado');
   } finally {

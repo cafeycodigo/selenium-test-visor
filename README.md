@@ -124,7 +124,7 @@ Ver `experiencia/README.md` para opciones de pausa, navegador y formatos.
 
 ## Capturas de los tests
 
-Cada test guarda 9 capturas con el mismo flujo (incluyendo el carrito de compra simulado, pago y restricción del usuario `demo`):
+Cada test guarda 10 capturas con el mismo flujo (incluyendo carrito, formulario de datos personales, voucher de compra y restricción del usuario `demo`):
 
 1. `01_login` — pantalla de acceso
 2. `02_login_error` — credenciales incorrectas
@@ -132,9 +132,10 @@ Cada test guarda 9 capturas con el mismo flujo (incluyendo el carrito de compra 
 4. `04_busqueda` — resultados de búsqueda
 5. `05_ordenado` — orden por precio descendente
 6. `06_carrito` — productos agregados y carrito de compras abierto
-7. `07_pago` — confirmación de pago simulado
-8. `08_logout` — vuelta al login
-9. `09_demo_sin_carrito` — usuario `demo` en modo solo lectura sin poder agregar productos al carrito
+7. `07_formulario_pago` — formulario de datos personales para el pago
+8. `08_voucher` — voucher de confirmación (*¡Felicidades por tu compra!*)
+9. `09_logout` — vuelta al login
+10. `10_demo_sin_carrito` — usuario `demo` en modo solo lectura sin poder agregar productos al carrito
 
 Los archivos de Python llevan prefijo `python_`, los de JavaScript prefijo `js_`.
 

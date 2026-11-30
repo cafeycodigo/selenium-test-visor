@@ -72,10 +72,46 @@
 
     <div id="cart-items" class="cart-items"></div>
 
+    <div id="checkout-form-section" class="checkout-form-section" hidden>
+      <h3>Datos personales para el pago</h3>
+      <form id="checkout-form" novalidate>
+        <label for="buyer-name">Nombre completo</label>
+        <input id="buyer-name" type="text" placeholder="Ej. Ana Torres" required />
+
+        <label for="buyer-email">Correo electrónico</label>
+        <input id="buyer-email" type="email" placeholder="ana@ejemplo.com" required />
+
+        <label for="buyer-address">Dirección de envío</label>
+        <input id="buyer-address" type="text" placeholder="Av. Principal 123" required />
+
+        <label for="buyer-phone">Teléfono</label>
+        <input id="buyer-phone" type="tel" placeholder="+56 9 1234 5678" required />
+
+        <label for="payment-method">Método de pago</label>
+        <select id="payment-method">
+          <option value="Tarjeta de crédito / débito">Tarjeta de crédito / débito</option>
+          <option value="Transferencia bancaria">Transferencia bancaria</option>
+          <option value="Pago contra entrega">Pago contra entrega</option>
+        </select>
+
+        <p id="checkout-error" class="error-message" role="alert" hidden></p>
+
+        <div class="checkout-form-actions">
+          <button id="back-to-cart-btn" class="link-btn" type="button">← Volver</button>
+          <button id="confirm-purchase-btn" class="primary-btn" type="submit">Confirmar compra</button>
+        </div>
+      </form>
+    </div>
+
     <div id="checkout-confirmation" class="checkout-confirmation" hidden>
-      <div class="confirmation-icon">✅</div>
-      <h3>¡Pago realizado con éxito!</h3>
-      <p id="confirmation-details"></p>
+      <div class="confirmation-icon">🎉</div>
+      <h3>¡Felicidades por tu compra!</h3>
+      <p class="voucher-subtitle">Aquí tienes tu voucher de confirmación:</p>
+      <div id="voucher-box" class="voucher-box">
+        <p id="confirmation-details"></p>
+        <div id="voucher-buyer" class="voucher-buyer"></div>
+        <ul id="voucher-items" class="voucher-items"></ul>
+      </div>
       <button id="continue-shopping-btn" class="primary-btn" type="button">Seguir comprando</button>
     </div>
 

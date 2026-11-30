@@ -15,7 +15,22 @@ echo.
 set /p OPCION=Elige una opcion (1, 2 o 3) [1]: 
 if "%OPCION%"=="" set OPCION=1
 
+echo.
+echo Velocidad de ejecucion:
+echo [1] Normal (pausa visible entre pasos - recomendado)
+echo [2] Rapida (sin pausas)
+echo [3] Lenta (pausa larga para demostracion)
+echo.
+set /p VEL=Elige velocidad (1, 2 o 3) [1]: 
+if "%VEL%"=="" set VEL=1
+
 set MINITIENDA_HEADLESS=0
+set MINITIENDA_SPEED=normal
+if "%VEL%"=="2" set MINITIENDA_SPEED=rapida
+if "%VEL%"=="3" set MINITIENDA_SPEED=lenta
+
+echo.
+echo Iniciando en modo: %MINITIENDA_SPEED% ...
 
 if "%OPCION%"=="1" goto run_py
 if "%OPCION%"=="2" goto run_js

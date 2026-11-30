@@ -40,8 +40,19 @@
     var cartTotalEl = document.getElementById('cart-total');
     var cartFooterEl = document.getElementById('cart-footer');
     var checkoutBtn = document.getElementById('checkout-btn');
+    var checkoutFormSection = document.getElementById('checkout-form-section');
+    var checkoutForm = document.getElementById('checkout-form');
+    var buyerNameInput = document.getElementById('buyer-name');
+    var buyerEmailInput = document.getElementById('buyer-email');
+    var buyerAddressInput = document.getElementById('buyer-address');
+    var buyerPhoneInput = document.getElementById('buyer-phone');
+    var paymentMethodSelect = document.getElementById('payment-method');
+    var checkoutError = document.getElementById('checkout-error');
+    var backToCartBtn = document.getElementById('back-to-cart-btn');
     var confirmationEl = document.getElementById('checkout-confirmation');
     var confirmationDetails = document.getElementById('confirmation-details');
+    var voucherBuyer = document.getElementById('voucher-buyer');
+    var voucherItems = document.getElementById('voucher-items');
     var continueShoppingBtn = document.getElementById('continue-shopping-btn');
 
     var cart = Cart.loadCart();
@@ -78,6 +89,8 @@
 
     function openCart() {
       confirmationEl.hidden = true;
+      checkoutFormSection.hidden = true;
+      checkoutError.hidden = true;
       cartItemsEl.hidden = false;
       cartFooterEl.hidden = false;
       renderCart();
@@ -119,17 +132,60 @@
 
     checkoutBtn.addEventListener('click', function () {
       if (!cart.length) return;
-      var totalFormatted = Products.formatPrice(Cart.getTotal(cart));
-      var count = Cart.getCount(cart);
+      cartItemsEl.hidden = true;
+      cartFooterEl.hidden = true;
+      confirmationEl.hidden = true;
+      checkoutError.hidden = true;
+      checkoutFormSection.hidden = false;
+    });
+
+    backToCartBtn.addEventListener('click', function () {
+      checkoutFormSection.hidden = true;
+      checkoutError.hidden = true;
+      cartItemsEl.hidden = false;
+      cartFooterEl.hidden = false;
+    });
+
+    checkoutForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!cart.length) return;
+
+      var name = buyerNameInput.value.trim();
+      var email = buyerEmailInput.value.trim();
+      var address = buyerAddressInput.value.trim();
+      var phone = buyerPhoneInput.value.trim();
+      var method = paymentMethodSelect.value;
+
+      if (!name || !email || !address || !phone) {
+        checkoutError.textContent = 'Por favor completa todos los datos personales para continuar.';
+        checkoutError.hidden = false;
+        return;
+      }
+
+      var purchasedItems = cart.slice();
+      var totalFormatted = Products.formatPrice(Cart.getTotal(purchasedItems));
+      var count = Cart.getCount(purchasedItems);
       var orderNumber = 'MT-' + String(Date.now()).slice(-6);
 
       cart = Cart.clearCart();
       renderCart();
+      checkoutForm.reset();
 
-      cartItemsEl.hidden = true;
-      cartFooterEl.hidden = true;
-      confirmationDetails.textContent = 'Pedido #' + orderNumber + ' · ' + count +
+      checkoutFormSection.hidden = true;
+      checkoutError.hidden = true;
+      confirmationDetails.textContent = 'Voucher #' + orderNumber + ' · ' + count +
         (count === 1 ? ' producto' : ' productos') + ' · Total pagado: ' + totalFormatted;
+      voucherBuyer.innerHTML = [
+        '<strong>Cliente:</strong> ', Products.escapeHtml(name), '<br>',
+        '<strong>Correo:</strong> ', Products.escapeHtml(email), '<br>',
+        '<strong>Dirección:</strong> ', Products.escapeHtml(address), '<br>',
+        '<strong>Teléfono:</strong> ', Products.escapeHtml(phone), '<br>',
+        '<strong>Método de pago:</strong> ', Products.escapeHtml(method)
+      ].join('');
+      voucherItems.innerHTML = purchasedItems.map(function (item) {
+        return '<li>' + Products.escapeHtml(item.quantity) + 'x ' +
+          Products.escapeHtml(item.name) + ' (' + Products.formatPrice(item.price * item.quantity) + ')</li>';
+      }).join('');
       confirmationEl.hidden = false;
     });
 
