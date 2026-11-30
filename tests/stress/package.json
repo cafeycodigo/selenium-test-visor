@@ -1,0 +1,12 @@
+{
+  "name": "minitienda-stress-js",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Test de sobrecarga con 100.000 productos usando Selenium en JavaScript",
+  "scripts": {
+    "test": "node test_overload.js"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.27.0"
+  }
+}

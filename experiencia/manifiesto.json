@@ -1,0 +1,304 @@
+{
+  "generado": "2026-11-23T19:05:10.123Z",
+  "fuente": "JavaScript",
+  "viewports": [
+    {
+      "id": "escritorio",
+      "nombre": "Escritorio",
+      "ancho": 1440,
+      "alto": 900,
+      "real": [
+        1440,
+        900
+      ]
+    },
+    {
+      "id": "portatil",
+      "nombre": "Portátil",
+      "ancho": 1280,
+      "alto": 800,
+      "real": [
+        1280,
+        800
+      ]
+    },
+    {
+      "id": "tableta",
+      "nombre": "Tableta",
+      "ancho": 820,
+      "alto": 1180,
+      "real": [
+        820,
+        1180
+      ]
+    },
+    {
+      "id": "movil",
+      "nombre": "Móvil",
+      "ancho": 390,
+      "alto": 844,
+      "real": [
+        390,
+        844
+      ]
+    }
+  ],
+  "pasos": [
+    {
+      "indice": 1,
+      "viewport": "escritorio",
+      "viewportNombre": "Escritorio",
+      "titulo": "1. Pantalla de acceso",
+      "descripcion": "La app carga el formulario de login desde cero.",
+      "archivo": "escritorio_01_acceso.png"
+    },
+    {
+      "indice": 2,
+      "viewport": "escritorio",
+      "viewportNombre": "Escritorio",
+      "titulo": "2. Escribir usuario",
+      "descripcion": "El foco resalta el campo de usuario mientras Selenium escribe 'admin'.",
+      "archivo": "escritorio_02_usuario.png"
+    },
+    {
+      "indice": 3,
+      "viewport": "escritorio",
+      "viewportNombre": "Escritorio",
+      "titulo": "3. Credenciales incorrectas",
+      "descripcion": "Se escribe una clave inválida, se pulsa Entrar y se resalta el error.",
+      "archivo": "escritorio_03_error.png"
+    },
+    {
+      "indice": 4,
+      "viewport": "escritorio",
+      "viewportNombre": "Escritorio",
+      "titulo": "4. Acceso al catálogo",
+      "descripcion": "Con credenciales válidas se carga el catálogo de 8 productos.",
+      "archivo": "escritorio_04_catalogo.png"
+    },
+    {
+      "indice": 5,
+      "viewport": "escritorio",
+      "viewportNombre": "Escritorio",
+      "titulo": "5. Buscar 'laptop'",
+      "descripcion": "La búsqueda en vivo filtra el catálogo a un solo resultado.",
+      "archivo": "escritorio_05_busqueda.png"
+    },
+    {
+      "indice": 6,
+      "viewport": "escritorio",
+      "viewportNombre": "Escritorio",
+      "titulo": "6. Filtrar por Tecnología",
+      "descripcion": "Se limpia la búsqueda y se elige la categoría 'Tecnología' (3 productos).",
+      "archivo": "escritorio_06_filtro.png"
+    },
+    {
+      "indice": 7,
+      "viewport": "escritorio",
+      "viewportNombre": "Escritorio",
+      "titulo": "7. Ordenar por precio",
+      "descripcion": "El listado se ordena de mayor a menor precio.",
+      "archivo": "escritorio_07_orden.png"
+    },
+    {
+      "indice": 8,
+      "viewport": "escritorio",
+      "viewportNombre": "Escritorio",
+      "titulo": "8. Cerrar sesión",
+      "descripcion": "Se pulsa Salir y la app vuelve a la pantalla de acceso.",
+      "archivo": "escritorio_08_salir.png"
+    },
+    {
+      "indice": 1,
+      "viewport": "portatil",
+      "viewportNombre": "Portátil",
+      "titulo": "1. Pantalla de acceso",
+      "descripcion": "La app carga el formulario de login desde cero.",
+      "archivo": "portatil_01_acceso.png"
+    },
+    {
+      "indice": 2,
+      "viewport": "portatil",
+      "viewportNombre": "Portátil",
+      "titulo": "2. Escribir usuario",
+      "descripcion": "El foco resalta el campo de usuario mientras Selenium escribe 'admin'.",
+      "archivo": "portatil_02_usuario.png"
+    },
+    {
+      "indice": 3,
+      "viewport": "portatil",
+      "viewportNombre": "Portátil",
+      "titulo": "3. Credenciales incorrectas",
+      "descripcion": "Se escribe una clave inválida, se pulsa Entrar y se resalta el error.",
+      "archivo": "portatil_03_error.png"
+    },
+    {
+      "indice": 4,
+      "viewport": "portatil",
+      "viewportNombre": "Portátil",
+      "titulo": "4. Acceso al catálogo",
+      "descripcion": "Con credenciales válidas se carga el catálogo de 8 productos.",
+      "archivo": "portatil_04_catalogo.png"
+    },
+    {
+      "indice": 5,
+      "viewport": "portatil",
+      "viewportNombre": "Portátil",
+      "titulo": "5. Buscar 'laptop'",
+      "descripcion": "La búsqueda en vivo filtra el catálogo a un solo resultado.",
+      "archivo": "portatil_05_busqueda.png"
+    },
+    {
+      "indice": 6,
+      "viewport": "portatil",
+      "viewportNombre": "Portátil",
+      "titulo": "6. Filtrar por Tecnología",
+      "descripcion": "Se limpia la búsqueda y se elige la categoría 'Tecnología' (3 productos).",
+      "archivo": "portatil_06_filtro.png"
+    },
+    {
+      "indice": 7,
+      "viewport": "portatil",
+      "viewportNombre": "Portátil",
+      "titulo": "7. Ordenar por precio",
+      "descripcion": "El listado se ordena de mayor a menor precio.",
+      "archivo": "portatil_07_orden.png"
+    },
+    {
+      "indice": 8,
+      "viewport": "portatil",
+      "viewportNombre": "Portátil",
+      "titulo": "8. Cerrar sesión",
+      "descripcion": "Se pulsa Salir y la app vuelve a la pantalla de acceso.",
+      "archivo": "portatil_08_salir.png"
+    },
+    {
+      "indice": 1,
+      "viewport": "tableta",
+      "viewportNombre": "Tableta",
+      "titulo": "1. Pantalla de acceso",
+      "descripcion": "La app carga el formulario de login desde cero.",
+      "archivo": "tableta_01_acceso.png"
+    },
+    {
+      "indice": 2,
+      "viewport": "tableta",
+      "viewportNombre": "Tableta",
+      "titulo": "2. Escribir usuario",
+      "descripcion": "El foco resalta el campo de usuario mientras Selenium escribe 'admin'.",
+      "archivo": "tableta_02_usuario.png"
+    },
+    {
+      "indice": 3,
+      "viewport": "tableta",
+      "viewportNombre": "Tableta",
+      "titulo": "3. Credenciales incorrectas",
+      "descripcion": "Se escribe una clave inválida, se pulsa Entrar y se resalta el error.",
+      "archivo": "tableta_03_error.png"
+    },
+    {
+      "indice": 4,
+      "viewport": "tableta",
+      "viewportNombre": "Tableta",
+      "titulo": "4. Acceso al catálogo",
+      "descripcion": "Con credenciales válidas se carga el catálogo de 8 productos.",
+      "archivo": "tableta_04_catalogo.png"
+    },
+    {
+      "indice": 5,
+      "viewport": "tableta",
+      "viewportNombre": "Tableta",
+      "titulo": "5. Buscar 'laptop'",
+      "descripcion": "La búsqueda en vivo filtra el catálogo a un solo resultado.",
+      "archivo": "tableta_05_busqueda.png"
+    },
+    {
+      "indice": 6,
+      "viewport": "tableta",
+      "viewportNombre": "Tableta",
+      "titulo": "6. Filtrar por Tecnología",
+      "descripcion": "Se limpia la búsqueda y se elige la categoría 'Tecnología' (3 productos).",
+      "archivo": "tableta_06_filtro.png"
+    },
+    {
+      "indice": 7,
+      "viewport": "tableta",
+      "viewportNombre": "Tableta",
+      "titulo": "7. Ordenar por precio",
+      "descripcion": "El listado se ordena de mayor a menor precio.",
+      "archivo": "tableta_07_orden.png"
+    },
+    {
+      "indice": 8,
+      "viewport": "tableta",
+      "viewportNombre": "Tableta",
+      "titulo": "8. Cerrar sesión",
+      "descripcion": "Se pulsa Salir y la app vuelve a la pantalla de acceso.",
+      "archivo": "tableta_08_salir.png"
+    },
+    {
+      "indice": 1,
+      "viewport": "movil",
+      "viewportNombre": "Móvil",
+      "titulo": "1. Pantalla de acceso",
+      "descripcion": "La app carga el formulario de login desde cero.",
+      "archivo": "movil_01_acceso.png"
+    },
+    {
+      "indice": 2,
+      "viewport": "movil",
+      "viewportNombre": "Móvil",
+      "titulo": "2. Escribir usuario",
+      "descripcion": "El foco resalta el campo de usuario mientras Selenium escribe 'admin'.",
+      "archivo": "movil_02_usuario.png"
+    },
+    {
+      "indice": 3,
+      "viewport": "movil",
+      "viewportNombre": "Móvil",
+      "titulo": "3. Credenciales incorrectas",
+      "descripcion": "Se escribe una clave inválida, se pulsa Entrar y se resalta el error.",
+      "archivo": "movil_03_error.png"
+    },
+    {
+      "indice": 4,
+      "viewport": "movil",
+      "viewportNombre": "Móvil",
+      "titulo": "4. Acceso al catálogo",
+      "descripcion": "Con credenciales válidas se carga el catálogo de 8 productos.",
+      "archivo": "movil_04_catalogo.png"
+    },
+    {
+      "indice": 5,
+      "viewport": "movil",
+      "viewportNombre": "Móvil",
+      "titulo": "5. Buscar 'laptop'",
+      "descripcion": "La búsqueda en vivo filtra el catálogo a un solo resultado.",
+      "archivo": "movil_05_busqueda.png"
+    },
+    {
+      "indice": 6,
+      "viewport": "movil",
+      "viewportNombre": "Móvil",
+      "titulo": "6. Filtrar por Tecnología",
+      "descripcion": "Se limpia la búsqueda y se elige la categoría 'Tecnología' (3 productos).",
+      "archivo": "movil_06_filtro.png"
+    },
+    {
+      "indice": 7,
+      "viewport": "movil",
+      "viewportNombre": "Móvil",
+      "titulo": "7. Ordenar por precio",
+      "descripcion": "El listado se ordena de mayor a menor precio.",
+      "archivo": "movil_07_orden.png"
+    },
+    {
+      "indice": 8,
+      "viewport": "movil",
+      "viewportNombre": "Móvil",
+      "titulo": "8. Cerrar sesión",
+      "descripcion": "Se pulsa Salir y la app vuelve a la pantalla de acceso.",
+      "archivo": "movil_08_salir.png"
+    }
+  ]
+}

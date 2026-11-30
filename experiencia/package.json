@@ -1,0 +1,13 @@
+{
+  "name": "minitienda-experiencia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Experiencia visual con Selenium en distintos formatos de pantalla",
+  "scripts": {
+    "start": "node experience.js",
+    "headless": "node experience.js --headless"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.27.0"
+  }
+}

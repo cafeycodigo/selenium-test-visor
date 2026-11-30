@@ -1,0 +1,42 @@
+@echo off
+setlocal enabledelayedexpansion
+chcp 65001 >nul
+
+echo ==============================================
+echo   Instalador de dependencias - MiniTienda
+echo ==============================================
+echo.
+
+cd /d "%~dp0"
+
+echo [1/3] Verificando herramientas...
+where python >nul 2>&1
+if errorlevel 1 (
+  echo [ERROR] No se encontro Python en el PATH.
+  exit /b 1
+)
+
+where npm >nul 2>&1
+if errorlevel 1 (
+  echo [ERROR] No se encontro npm ^(Node.js^) en el PATH.
+  exit /b 1
+)
+
+echo [2/3] Instalando dependencias de Python...
+python -m pip install --upgrade pip
+if exist "tests\python\requirements.txt" python -m pip install -r "tests\python\requirements.txt"
+if exist "tests\stress\requirements.txt" python -m pip install -r "tests\stress\requirements.txt"
+if exist "experiencia\requirements.txt" python -m pip install -r "experiencia\requirements.txt"
+
+echo.
+echo [3/3] Instalando dependencias de Node.js...
+if exist "tests\js\package.json" call npm install --prefix "tests\js"
+if exist "tests\stress\package.json" call npm install --prefix "tests\stress"
+if exist "tests\unit\package.json" call npm install --prefix "tests\unit"
+if exist "experiencia\package.json" call npm install --prefix "experiencia"
+
+echo.
+echo ==============================================
+echo   Instalacion completada correctamente.
+echo ==============================================
+endlocal

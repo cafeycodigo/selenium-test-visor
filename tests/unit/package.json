@@ -1,0 +1,13 @@
+{
+  "name": "minitienda-unit-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tests unitarios de los módulos JS de MiniTienda",
+  "scripts": {
+    "test": "jest --verbose",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

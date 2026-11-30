@@ -1,0 +1,73 @@
+{
+  "fecha": "2026-11-23T16:09:46",
+  "registros": 100000,
+  "mediciones": [
+    {
+      "prueba": "carga_dataset_100k",
+      "wall_ms": 245,
+      "render_ms": 185,
+      "limite_ms": 25000,
+      "total": 100000
+    },
+    {
+      "prueba": "buscar_laptop",
+      "wall_ms": 207,
+      "limite_ms": 5000,
+      "render_ms": 0,
+      "filtrados": 1,
+      "pagina": 1,
+      "total": 1,
+      "dom": 1
+    },
+    {
+      "prueba": "filtrar_tecnologia",
+      "wall_ms": 88,
+      "limite_ms": 5000,
+      "render_ms": 1,
+      "filtrados": 12589,
+      "pagina": 1,
+      "total": 12589,
+      "dom": 24
+    },
+    {
+      "prueba": "ordenar_precio_desc",
+      "wall_ms": 53,
+      "limite_ms": 5000,
+      "render_ms": 1,
+      "filtrados": 12589,
+      "pagina": 1,
+      "total": 12589,
+      "dom": 24
+    },
+    {
+      "prueba": "ordenar_nombre_100k",
+      "wall_ms": 292,
+      "limite_ms": 5000,
+      "render_ms": 1,
+      "filtrados": 100000,
+      "pagina": 1,
+      "total": 100000,
+      "dom": 24
+    },
+    {
+      "prueba": "pagina_de_100",
+      "wall_ms": 217,
+      "limite_ms": 5000,
+      "render_ms": 1,
+      "filtrados": 100000,
+      "pagina": 1,
+      "total": 100000,
+      "dom": 100
+    },
+    {
+      "prueba": "siguiente_pagina",
+      "wall_ms": 212,
+      "limite_ms": 5000,
+      "render_ms": 2,
+      "filtrados": 100000,
+      "pagina": 2,
+      "total": 100000,
+      "dom": 100
+    }
+  ]
+}

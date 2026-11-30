@@ -1,0 +1,12 @@
+{
+  "name": "minitienda-selenium-js",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Test de navegación end-to-end con Selenium en JavaScript",
+  "scripts": {
+    "test": "node test_navigation.js"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.27.0"
+  }
+}
