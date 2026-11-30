@@ -175,6 +175,18 @@ class TestNavegacionTienda(unittest.TestCase):
         self.wait.until(EC.visibility_of_element_located((By.ID, "login-form")))
         self.shot("08_logout")
 
+        # 9. Usuario demo no puede agregar productos al carrito
+        driver.find_element(By.ID, "username").send_keys("demo")
+        driver.find_element(By.ID, "password").send_keys("demo123")
+        driver.find_element(By.ID, "login-btn").click()
+        self.wait.until(EC.visibility_of_element_located((By.ID, "product-grid")))
+        self.wait.until(EC.visibility_of_element_located((By.ID, "demo-notice")))
+        self.assertIn("no puede agregar productos al carrito", driver.find_element(By.ID, "demo-notice").text)
+        first_add_btn = driver.find_element(By.CSS_SELECTOR, "#product-grid .card .add-to-cart-btn")
+        self.assertFalse(first_add_btn.is_enabled())
+        self.assertEqual(driver.find_element(By.ID, "cart-count").text, "0")
+        self.shot("09_demo_sin_carrito")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

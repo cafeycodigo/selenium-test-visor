@@ -167,6 +167,21 @@ async function run() {
     await driver.wait(until.elementIsVisible(await driver.findElement(By.id('login-form'))), 10000);
     await shot(driver, '08_logout');
 
+    // 9. Usuario demo no puede agregar productos al carrito
+    await driver.findElement(By.id('username')).sendKeys('demo');
+    await driver.findElement(By.id('password')).sendKeys('demo123');
+    await driver.findElement(By.id('login-btn')).click();
+    await driver.wait(until.elementIsVisible(await driver.findElement(By.id('product-grid'))), 10000);
+    const demoNotice = await driver.wait(
+      until.elementIsVisible(await driver.findElement(By.id('demo-notice'))),
+      10000
+    );
+    assert.match(await demoNotice.getText(), /no puede agregar productos al carrito/);
+    const firstAddBtn = await driver.findElement(By.css('#product-grid .card .add-to-cart-btn'));
+    assert.equal(await firstAddBtn.isEnabled(), false);
+    assert.equal(await driver.findElement(By.id('cart-count')).getText(), '0');
+    await shot(driver, '09_demo_sin_carrito');
+
     console.log('\n✅ Test de navegación JS superado');
   } finally {
     if (driver) await driver.quit();

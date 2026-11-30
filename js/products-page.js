@@ -23,6 +23,13 @@
     var prevButton = document.getElementById('prev-page');
     var nextButton = document.getElementById('next-page');
     var datasetInfo = document.getElementById('dataset-info');
+    var demoNotice = document.getElementById('demo-notice');
+    var isDemoUser = session.user.username === 'demo';
+
+    if (isDemoUser && demoNotice) {
+      demoNotice.hidden = false;
+      demoNotice.textContent = 'Modo demo (solo lectura): el usuario demo no puede agregar productos al carrito.';
+    }
 
     var cartBtn = document.getElementById('cart-btn');
     var cartCount = document.getElementById('cart-count');
@@ -85,7 +92,7 @@
 
     grid.addEventListener('click', function (event) {
       var btn = event.target.closest('.add-to-cart-btn');
-      if (!btn) return;
+      if (!btn || isDemoUser) return;
       var id = btn.getAttribute('data-id');
       var product = dataset.find(function (item) { return String(item.id) === String(id); });
       if (!product) return;
@@ -151,6 +158,12 @@
       var started = performance.now();
       var pageData = Products.paginate(items, page, pageSizeSelect.value);
       grid.innerHTML = Products.renderProductList(pageData.items);
+      if (isDemoUser) {
+        grid.querySelectorAll('.add-to-cart-btn').forEach(function (button) {
+          button.disabled = true;
+          button.textContent = 'No disponible (Demo)';
+        });
+      }
       var renderMs = Math.round(performance.now() - started);
 
       totalPages = pageData.totalPages;
