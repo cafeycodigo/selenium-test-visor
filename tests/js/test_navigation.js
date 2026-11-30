@@ -80,9 +80,52 @@ function getDelayMs() {
   return delays[speed] || 0;
 }
 
-async function pause() {
-  const ms = getDelayMs();
+async function pause(factor = 1) {
+  const ms = Math.round(getDelayMs() * factor);
   if (ms > 0) await new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function mark(driver, element, label) {
+  await driver.executeScript(`
+    const el = arguments[0];
+    const text = arguments[1];
+    document.querySelectorAll('[data-selenium-active]').forEach((prev) => {
+      prev.style.outline = '';
+      prev.style.boxShadow = '';
+      prev.removeAttribute('data-selenium-active');
+    });
+    if (el) {
+      el.scrollIntoView({ behavior: 'instant', block: 'center' });
+      el.setAttribute('data-selenium-active', '1');
+      el.style.outline = '3px solid #f59e0b';
+      el.style.boxShadow = '0 0 0 6px rgba(245, 158, 11, 0.35)';
+    }
+    let banner = document.getElementById('selenium-status-banner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'selenium-status-banner';
+      Object.assign(banner.style, {
+        position: 'fixed',
+        top: '12px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        zIndex: '99999',
+        background: '#111827',
+        color: '#fef08a',
+        border: '2px solid #f59e0b',
+        padding: '8px 16px',
+        borderRadius: '999px',
+        fontFamily: 'Segoe UI, sans-serif',
+        fontSize: '13px',
+        fontWeight: '700',
+        boxShadow: '0 8px 24px rgba(0,0,0,0.28)',
+        pointerEvents: 'none'
+      });
+      document.body.appendChild(banner);
+    }
+    banner.textContent = '🤖 Selenium: ' + text;
+  `, element, label);
+  await pause(0.5);
 }
 
 async function shot(driver, name) {
@@ -162,20 +205,35 @@ async function run() {
     assert.equal(await driver.findElement(By.id('cart-total')).getText(), '$1,549.49');
     await shot(driver, '06_carrito');
 
-    // 7. Dar a pagar -> llenar formulario de datos personales
-    await driver.findElement(By.id('checkout-btn')).click();
+    // 7. Dar a pagar -> navega a checkout.html y llena formulario de datos personales
+    const checkoutBtn = await driver.findElement(By.id('checkout-btn'));
+    await mark(driver, checkoutBtn, 'Haciendo clic en Pagar ahora (ir a checkout.html)');
+    await checkoutBtn.click();
+    await driver.wait(until.urlContains('checkout.html'), 10000);
     await driver.wait(
       until.elementIsVisible(await driver.findElement(By.id('checkout-form-section'))),
       10000
     );
-    await driver.findElement(By.id('buyer-name')).sendKeys('Ana Torres');
-    await driver.findElement(By.id('buyer-email')).sendKeys('ana@ejemplo.com');
-    await driver.findElement(By.id('buyer-address')).sendKeys('Av. Principal 123');
-    await driver.findElement(By.id('buyer-phone')).sendKeys('+56 9 1234 5678');
+    assert.equal(await driver.findElement(By.id('checkout-total')).getText(), '$1,549.49');
+
+    const nameEl = await driver.findElement(By.id('buyer-name'));
+    await mark(driver, nameEl, 'Ingresando nombre completo');
+    await nameEl.sendKeys('Ana Torres');
+    const emailEl = await driver.findElement(By.id('buyer-email'));
+    await mark(driver, emailEl, 'Ingresando correo electrónico');
+    await emailEl.sendKeys('ana@ejemplo.com');
+    const addrEl = await driver.findElement(By.id('buyer-address'));
+    await mark(driver, addrEl, 'Ingresando dirección de envío');
+    await addrEl.sendKeys('Av. Principal 123');
+    const phoneEl = await driver.findElement(By.id('buyer-phone'));
+    await mark(driver, phoneEl, 'Ingresando teléfono');
+    await phoneEl.sendKeys('+56 9 1234 5678');
     await shot(driver, '07_formulario_pago');
 
     // 8. Confirmar compra -> voucher de felicidades
-    await driver.findElement(By.id('confirm-purchase-btn')).click();
+    const confirmBtn = await driver.findElement(By.id('confirm-purchase-btn'));
+    await mark(driver, confirmBtn, 'Haciendo clic en Confirmar compra');
+    await confirmBtn.click();
     const confirmation = await driver.wait(
       until.elementIsVisible(await driver.findElement(By.id('checkout-confirmation'))),
       10000
@@ -184,13 +242,18 @@ async function run() {
     assert.match(confirmationText, /¡Felicidades por tu compra!/);
     assert.match(confirmationText, /Total pagado: \$1,549\.49/);
     assert.match(confirmationText, /Ana Torres/);
-    assert.equal(await driver.findElement(By.id('cart-count')).getText(), '0');
     await shot(driver, '08_voucher');
 
-    // 9. Cerrar carrito y Logout
-    await driver.findElement(By.id('continue-shopping-btn')).click();
-    await driver.wait(until.elementIsNotVisible(await driver.findElement(By.id('cart-drawer'))), 10000);
-    await driver.findElement(By.id('logout-btn')).click();
+    // 9. Volver al catálogo y Logout
+    const contBtn = await driver.findElement(By.id('continue-shopping-btn'));
+    await mark(driver, contBtn, 'Volviendo al catálogo (products.html)');
+    await contBtn.click();
+    await driver.wait(until.urlContains('products.html'), 10000);
+    await driver.wait(until.elementIsVisible(await driver.findElement(By.id('product-grid'))), 10000);
+    assert.equal(await driver.findElement(By.id('cart-count')).getText(), '0');
+    const logoutBtn = await driver.findElement(By.id('logout-btn'));
+    await mark(driver, logoutBtn, 'Cerrando sesión (Salir)');
+    await logoutBtn.click();
     await driver.wait(until.elementIsVisible(await driver.findElement(By.id('login-form'))), 10000);
     await shot(driver, '09_logout');
 

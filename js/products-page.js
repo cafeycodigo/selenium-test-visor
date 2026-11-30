@@ -132,11 +132,8 @@
 
     checkoutBtn.addEventListener('click', function () {
       if (!cart.length) return;
-      cartItemsEl.hidden = true;
-      cartFooterEl.hidden = true;
-      confirmationEl.hidden = true;
-      checkoutError.hidden = true;
-      checkoutFormSection.hidden = false;
+      Cart.saveCart(cart);
+      window.location.href = 'checkout.html';
     });
 
     backToCartBtn.addEventListener('click', function () {
