@@ -15,6 +15,7 @@ que muestra la interacción en distintos formatos de pantalla.
 ├── js/
 │   ├── auth.js                # Validación, autenticación y sesión (localStorage)
 │   ├── products.js            # Búsqueda, filtro, orden, formato y render
+│   ├── cart.js                # Carrito de compras (agregar, cantidades, total)
 │   ├── login-page.js          # Eventos de index.html
 │   └── products-page.js       # Eventos de products.html
 ├── data/
@@ -123,14 +124,16 @@ Ver `experiencia/README.md` para opciones de pausa, navegador y formatos.
 
 ## Capturas de los tests
 
-Cada test guarda 6 capturas con el mismo flujo:
+Cada test guarda 8 capturas con el mismo flujo (incluyendo el carrito de compra simulado y el pago):
 
 1. `01_login` — pantalla de acceso
 2. `02_login_error` — credenciales incorrectas
 3. `03_productos` — catálogo cargado
 4. `04_busqueda` — resultados de búsqueda
 5. `05_ordenado` — orden por precio descendente
-6. `06_logout` — vuelta al login
+6. `06_carrito` — productos agregados y carrito de compras abierto
+7. `07_pago` — confirmación de pago simulado
+8. `08_logout` — vuelta al login
 
 Los archivos de Python llevan prefijo `python_`, los de JavaScript prefijo `js_`.
 

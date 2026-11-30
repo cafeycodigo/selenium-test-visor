@@ -1,0 +1,55 @@
+@echo off
+setlocal
+chcp 65001 >nul
+
+cd /d "%~dp0"
+
+echo ==============================================
+echo   Ejecutar pruebas Selenium - MiniTienda
+echo ==============================================
+echo.
+echo [1] Selenium Python (navegador visible)
+echo [2] Selenium JavaScript (navegador visible)
+echo [3] Ambos (Python + JavaScript)
+echo.
+set /p OPCION=Elige una opcion (1, 2 o 3) [1]: 
+if "%OPCION%"=="" set OPCION=1
+
+set MINITIENDA_HEADLESS=0
+
+if "%OPCION%"=="1" goto run_py
+if "%OPCION%"=="2" goto run_js
+if "%OPCION%"=="3" goto run_both
+
+echo Opcion no valida.
+goto end
+
+:run_py
+echo.
+echo --- Ejecutando Selenium Python ---
+python -m unittest discover -s tests/python -v
+goto end
+
+:run_js
+echo.
+echo --- Ejecutando Selenium JavaScript ---
+pushd tests\js
+call npm test
+popd
+goto end
+
+:run_both
+echo.
+echo --- Ejecutando Selenium Python ---
+python -m unittest discover -s tests/python -v
+echo.
+echo --- Ejecutando Selenium JavaScript ---
+pushd tests\js
+call npm test
+popd
+goto end
+
+:end
+echo.
+pause
+endlocal
